@@ -1,0 +1,590 @@
+/* Traditional Chinese localization. Keep semantic keys stable; use positional placeholders for dynamic content. */
+
+/* Bounded ObjC migration evidence */
+"mechanisms.title" = "ObjC 動態機制檢查";
+"mechanisms.category.method_exchange" = "方法交換";
+"mechanisms.category.runtime_mutation" = "運行時修改";
+"mechanisms.category.message_forwarding" = "消息轉發";
+"mechanisms.summary" = "發現 %1$@ 處動態機制使用線索，涉及 %2$@ 個文件";
+"mechanisms.category_summary" = "%1$@：%2$@ 處，%3$@ 個文件";
+"mechanisms.empty" = "本次掃描未發現已收錄動態機制的使用線索";
+"mechanisms.unavailable" = "未讀取到可檢查源碼，暫時無法判斷";
+"mechanisms.partial" = "本次掃描存在讀取或清點缺口，已保留發現的使用線索。";
+"mechanisms.unreadable" = "有 %1$@ 個源碼文件無法讀取，完整位置保留在 JSON。";
+"mechanisms.conditional" = "此位置處於條件編譯中，條件未求值，不代表本次構建已啓用。";
+"mechanisms.limitations" = "僅按有限詞法規則識別 8 個 runtime 函數的顯式直接調用、5 個 ObjC 消息轉發/動態解析方法實現及 3 種 Swift override 寫法。同文件可識別的同名定義或綁定保守排除；不展開宏、不追蹤別名/封裝或調用鏈、不解析完整類型及跨文件符號、不求值條件編譯、不驗證運行效果。字符串插值內的表達式和未收錄寫法可能遺漏。未命中不表示沒有動態機制或遷移風險。";
+
+/* build */
+"build.compiler_errors.count" = "%1$@ 處編譯錯誤%2$@";
+"build.compiler_errors.unmeasured" = "編譯錯誤：未測量";
+"build.counting_policy" = "一次記錄只統計一次構建；相同位置、級別、階段和消息的錯誤或警告合併計數，保留各 target、架構和原始出現次數。無法確定是否同一條記錄時分別保留，並說明統計不完整。note、命令回顯和失敗任務摘要不計數。";
+"build.phase.build_system" = "構建系統";
+"build.phase.compilation" = "編譯";
+"build.phase.dependencies" = "依賴解析";
+"build.phase.linking" = "鏈接";
+"build.phase.other" = "其他工具";
+"build.phase.resources" = "資源處理";
+"build.phase.scripts" = "構建腳本";
+"build.phase.signing" = "簽名 / 打包";
+"build.phase.unknown" = "階段未知";
+"build.result.pending" = "尚未取得編譯結果";
+"build.scope.this_build" = "（本次構建）";
+"build.scope.unmeasured" = "未測量；本應用未執行所選工程構建";
+"build.statistics.error_limit" = "由於錯誤太多，未統計完全";
+"build.statistics.incomplete" = "記錄或歸屬不完整，未統計完全";
+"build.statistics.stopped" = "構建提前停止，未統計完全";
+"build.statistics.unfinished" = "未完成編譯統計";
+"build.statistics.not_completed" = "編譯未完成";
+"build.status.compilation_failed" = "編譯未通過";
+"build.status.failed" = "失敗";
+"build.status.not_started" = "未執行";
+"build.status.succeeded" = "成功";
+
+/* build_check */
+"build_check.action" = "查看錯誤與警告的主要位置及具體說明；修改工程或完成 Xcode 設置後重新掃描，編譯會自動執行。";
+"build_check.applicability" = "僅本次構建記錄；target：%1$@；配置：%2$@";
+"build_check.basis" = "iOS Code Check · BUILD-03 / 本次構建記錄";
+"build_check.counts" = "%1$@錯誤 %2$@，警告 %3$@（去重後）";
+"build_check.counts.unmeasured" = "未識別可統計的構建記錄，數量未測量";
+"build_check.evidence" = "本地構建記錄；SHA-256：%1$@；逐條證據行號見診斷明細。";
+"build_check.impact" = "記錄中的構建診斷；錯誤可能阻礙該次構建，僅適用於該次構建實際執行範圍。";
+"build_check.scope.collected" = "已採集";
+"build_check.scope.this_build" = "本次構建";
+"build_check.title" = "編譯錯誤 / 警告與主要集中位置";
+"build_check.unmeasured.action" = "掃描會自動執行編譯並合併報告；尚未安裝 Xcode 時按提示安裝後重新掃描。";
+"build_check.unmeasured.basis" = "iOS Code Check · BUILD-03";
+"build_check.unmeasured.checked_scope" = "尚未執行編譯檢查。";
+"build_check.unmeasured.impact" = "沒有實際構建記錄，不能推斷為 0 錯誤或 0 警告。";
+"build_check.unmeasured.missing_inputs" = "Xcode 和一次編譯檢查";
+"build_check.unmeasured.summary" = "未測量：尚未取得本次掃描的編譯結果。";
+"build_check.unmeasured.uncovered_scope" = "尚未採集實際構建結果。";
+
+/* build_log */
+"build_log.attribution.single_product" = "單產品的鄰近非編譯任務（文本上下文）";
+"build_log.attribution.source_path" = "源碼路徑與任務對應；歧義 target 保留未知";
+"build_log.attribution.target" = "診斷 target 與鄰近任務對應（文本上下文）";
+"build_log.attribution.tool" = "診斷自身的工具標識";
+"build_log.attribution.unknown" = "歸屬未知";
+"build_log.bytes_read" = "已讀取 %1$@ KiB";
+"build_log.error.empty" = "沒有採集到編譯輸出，未替換原報告。";
+"build_log.error.multiple_builds" = "本次編譯輸出無法確認為單次完整記錄，未替換原報告。";
+"build_log.error.test_output" = "編譯輸出混入測試運行記錄，暫時無法可靠統計，未替換原報告。";
+"build_log.error.too_large" = "本次編譯記錄超過 64 MiB 處理上限，未替換原報告。";
+"build_log.error.unsupported_text" = "不是受支持的 UTF-8 / 帶 BOM 的 UTF-16 文本日誌；當前不支持 xcresult 或壓縮日誌。";
+"build_log.issue.ambiguous_identity" = "共享源碼的產品歸屬存在歧義；這些記錄不跨行合併，重復關係待復核，數量不保證為唯一問題數。";
+"build_log.issue.cancelled" = "構建已取消；未執行範圍未知。";
+"build_log.issue.failed_without_errors" = "構建失敗但未採集到明確錯誤診斷；失敗原因可能不在受支持輸出中。";
+"build_log.issue.missing_end" = "缺少構建結束標記；可能提前停止或只截取了部分輸出。";
+"build_log.issue.missing_start" = "缺少完整的 xcodebuild 調用頭；無法確認日誌起始邊界。";
+"build_log.issue.truncated" = "檢測到截斷/省略標記。";
+"build_log.issue.unknown_phase" = "部分診斷階段未知；編譯數量僅為已明確歸類的下限。";
+"build_log.issue.unparsed" = "有 %1$@ 行疑似診斷未解析；見原始日誌行號。";
+"build_log.issue.unrecognized" = "未識別受支持的構建記錄；計數未測量。";
+"build_log.limitation.completeness" = "完整僅表示受支持格式的日誌邊界及診斷解析；0 不表示全工程重編譯或沒有潛在問題。";
+"build_log.limitation.failed" = "失敗前已採集的問題予以保留；尚未執行的任務/源碼範圍未知，不能代表全部問題。";
+"build_log.limitation.formats" = "僅解析原始 xcodebuild / Swift / Clang 文本格式；不支持 xcresult、壓縮日誌或美化後的結構化輸出。";
+"build_log.limitation.historical" = "來源為導入的歷史記錄；未覈實其與當前目錄、所選產品、配置或源碼版本一致。";
+"build_log.limitation.interleaving" = "純文本的並行任務可能交錯；無明確歸屬的 target、模塊、架構或階段保留未知。";
+"build_log.limitation.read_only" = "未讀取源碼正文、執行日誌命令或構建腳本；不導出原始日誌及源碼上下文行。";
+"build_log.line_progress" = "%1$@ / %2$@ 行";
+"build_log.parsing.complete" = "受支持格式解析完成（日誌邊界完整）";
+"build_log.parsing.partial" = "記錄不完整 / 部分採集";
+"build_log.progress.attribute" = "關聯構建任務";
+"build_log.progress.diagnostics" = "解析診斷明細";
+"build_log.progress.parse" = "解析構建日誌";
+"build_log.progress.read" = "讀取構建日誌";
+"build_log.progress.summarize" = "匯總構建診斷";
+"build_log.scope" = "僅本次導入日誌；%1$@。構建方式未知，0 不代表全部源碼重新編譯；與當前源碼/所選產品關聯待復驗。";
+"build_log.scope.collected" = "僅已採集數量";
+"build_log.scope.complete" = "日誌邊界完整";
+"build_log.source_match" = "未覈實文本記錄與當前源碼、產品及配置是否一致；待復驗";
+"build_log.status.cancelled" = "取消";
+"build_log.status.unknown_end" = "記錄不完整（結束狀態未知）";
+
+/* common */
+"common.needs_verification" = "待驗證";
+"common.unknown" = "未知";
+"common.unknown_module" = "未知模塊";
+"common.unknown_target" = "未知 target";
+"common.unlocated_diagnostics" = "未定位到源碼的錯誤與警告";
+"common.unmeasured" = "未測量";
+"common.warning" = "警告";
+
+/* lifecycle */
+"lifecycle.impact" = "確認 Scene 是否存在並被當前 target 對應的配置文件啓用。";
+"lifecycle.title" = "Scene 存在與啓用（UIScene）";
+
+/* main */
+"main.app_title" = "iOS Code Check";
+"main.start_scan" = "開始掃描";
+"main.build_notice" = "編譯需要 Xcode，可能下載依賴並運行工程自帶腳本。不會安裝或運行被檢查的 App。";
+"main.build_unfinished" = "編譯未完成：%1$@";
+"main.cancel" = "取消任務";
+"main.cancelled" = "任務已取消，未替換報告。";
+"main.change_project" = "更換工程…";
+"main.open_project" = "選擇";
+"main.project_formats" = ".xcodeproj 或 .xcworkspace";
+"main.check.evidence" = "%1$@%2$@ — %3$@";
+"main.configuration" = "配置";
+"main.configuration_label" = "%1$@配置";
+"main.configuration_invalid" = "所有 target 均未找到所選配置，請從配置列表選擇；不會自動改用其他配置。";
+"main.configuration_missing" = "%1$@（未找到）";
+"main.dismiss" = "收起";
+"main.export_panel" = "導出當前報告，包含路徑和診斷消息；待覈實動態接口附一條原始調用行，不附整份日誌或周邊源碼。";
+"main.export_report" = "導出當前報告";
+"main.folder_panel" = "選擇 Xcode 工程或工作區。已有報告會直接顯示；沒有報告時可點擊「開始掃描」。";
+"main.input" = "檢查對象：%1$@";
+"main.install_xcode" = "安裝 Xcode";
+"main.open_xcode" = "打開 Xcode";
+"main.preparing" = "準備中";
+"main.priority.title" = "重點檢查結果";
+"main.products_missing" = "未發現可解析的 Xcode 產品，請檢查工程文件或重新選擇工程。";
+"main.rescan" = "重新掃描";
+"main.rescan_help" = "重新執行掃描和編譯，合併後替換報告；失敗或取消保留原報告。";
+"main.retry" = "重新執行上次操作";
+"main.retry_operation" = "重試上次操作";
+"main.select_folder" = "選擇 Xcode 工程";
+"main.show_in_finder" = "在訪達中顯示報告";
+"main.stage_progress" = "階段 %1$@/%2$@ · %3$@";
+"main.static_scan" = "靜態掃描";
+"main.stopping" = "正在停止掃描和編譯，請稍候…";
+
+/* membership */
+"membership.condition.build_action" = "構建階段含非默認 buildActionMask，實際構建動作未求值";
+"membership.condition.configuration" = "所請求的 %1$@ 配置不存在，未改用其他配置";
+"membership.condition.deployment_only" = "構建階段僅用於 deployment postprocessing，實際動作未驗證";
+"membership.condition.file_filter" = "%1$@ 含 %2$@，未求值文件過濾條件";
+"membership.condition.folder_resource" = "文件夾/版本組資源的內部打包結構未展開";
+"membership.condition.library_container" = "靜態庫或非 bundle 庫的交付容器/資源映射尚未驗證";
+"membership.condition.platform_filter" = "Build File 含平台過濾；實際適用平台未求值";
+"membership.condition.xcconfig" = "含 xcconfig 引用，文件包含/排除設置尚未求值";
+"membership.conditional" = "條件待驗證";
+"membership.explicit_member" = "工程顯式成員聲明";
+"membership.issue.absolute_path" = "absolute 引用沒有絕對路徑";
+"membership.issue.ambiguous_parents" = "同一文件引用位於多個父組，路徑歧義，未選擇任意一項";
+"membership.issue.build_dependency" = "構建依賴 %1$@ 為跨工程/代理或缺失引用；不據此推斷交付組件。";
+"membership.issue.build_file_reference" = "階段 %1$@ 的 %2$@ 無可解析 fileRef（可能為 package product）。";
+"membership.issue.build_phases" = "缺少 buildPhases 列表，不能確認資源清點完整。";
+"membership.issue.build_rules" = "含自定義構建規則；生成源碼/資源的範圍未驗證。";
+"membership.issue.foreign_copy" = "Copy Files 中存在非本工程產品引用；複製位置與資源歸屬未驗證。";
+"membership.issue.group_cycle" = "組引用存在循環";
+"membership.issue.main_group" = "%1$@：缺少 mainGroup，不能解析 group 相對路徑。";
+"membership.issue.missing_file_path" = "文件引用缺少 path，未用顯示名稱猜測";
+"membership.issue.missing_object" = "引用對象不存在";
+"membership.issue.missing_phase" = "構建階段 %1$@ 不存在。";
+"membership.issue.missing_reference" = "文件引用不存在";
+"membership.issue.outside_root" = "引用位於所選掃描目錄外，未讀取";
+"membership.issue.parent_group" = "缺少唯一父組路徑";
+"membership.issue.phase_files" = "階段 %1$@ 缺少文件列表。";
+"membership.issue.project_root" = "%1$@：非空 projectRoot 尚未求值。";
+"membership.issue.script" = "含構建腳本，可能生成/複製資源；未執行腳本或驗證產物。";
+"membership.issue.source_tree" = "sourceTree=%1$@ 未解析（不讀取 SDK 或構建產物目錄）";
+"membership.issue.synchronized_group" = "文件系統同步組/例外集尚未展開";
+"membership.issue.target_sync_group" = "target 含文件系統同步組；目錄成員及例外未展開。";
+"membership.issue.unresolved_path" = "路徑含未展開變量或工程路徑設置未解析";
+"membership.issue.unsupported_phase" = "未支持的構建階段 %1$@。";
+"membership.issue.variant_group" = "資源變體組 %1$@ 沒有可解析子項。";
+"membership.path.indexed" = "路徑與已索引輸入對應";
+"membership.path.no_unique_path" = "未找到唯一 group/file 路徑";
+"membership.path.unindexed" = "僅解析到工程路徑；文件可能未索引、缺失、跳過或尚待生成";
+"membership.path_unresolved" = "路徑未解析";
+"membership.scope_note" = "僅 PBX 工程聲明；未執行構建、求解完整配置或核對交付產物。";
+"membership.selection.condition" = "到所選產品的鏈接/複製條件或複製目的地尚未驗證";
+"membership.selection.copied" = "所選產品聲明複製的組件（目的地待驗證）";
+"membership.selection.linked" = "所選產品聲明鏈接的組件";
+"membership.selection.outside" = "未聲明鏈接/複製到所選產品（仍列入工程清點）";
+"membership.selection.unselected" = "未選擇產品";
+
+/* operation */
+"operation.error.invalid_directory" = "工程目錄不存在或不是目錄，請重新選擇。";
+"operation.error.unreadable_directory" = "無法讀取工程目錄，請檢查目錄訪問權限或重新選擇。";
+"operation.error.invalid_workspace" = "無法解析所選工作區，請檢查 contents.xcworkspacedata 或重新選擇工程。";
+"project.gap.external_reference" = "工作區引用位於掃描目錄之外，尚未讀取或編譯該工程。";
+"project.gap.workspace_reference" = "無法解析此工作區引用，相關工程覆蓋待驗證。";
+
+/* overview */
+"overview.build_scope" = "根據本次構建記錄統計，相同錯誤或警告合併計數；未執行到的任務可能仍有問題";
+"overview.candidate_scope" = "這裡只統計需要檢查的位置，是否有問題需結合代碼用途確認";
+"overview.category.compiler_errors" = "編譯錯誤";
+"overview.category.compiler_warnings" = "編譯警告";
+"overview.category.other_errors" = "其他構建錯誤";
+"overview.category.other_warnings" = "其他構建警告";
+"overview.category.unknown_errors" = "階段未知的構建錯誤";
+"overview.category.unknown_warnings" = "階段未知的構建警告";
+"overview.outside_inventory" = "工程外 / 未納入目錄表";
+"overview.policy" = "每行包含子目錄，父子行不能相加；文件數包括已遍歷的各類普通文件，排除緩存、Archive 和未跟隨的符號鏈接，具體缺口保留在 JSON 報告中。代碼量為已讀 UTF-8 的 Swift/ObjC/C/C++ 物理行數，包含注釋、空行及可讀依賴源碼；子目錄匯總後跳過已確認代碼行數為 0 的目錄，頁面和導出均不保留這些目錄統計行；文件仍計入保留祖先的文件總數。有未讀源碼時保留目錄，代碼行數顯示讀取失敗，導出保留已採集下限；未知數量不按 0 過濾。編譯錯誤僅含編譯階段，警告包含所有構建階段；目錄表不展示工程外、未清點或已過濾的零行目錄；這些診斷仍計入保留的祖先/根行及構建總數並完整導出，無位置診斷另列。";
+"overview.project_total" = "工程合計";
+"overview.unit.candidate_locations" = "處需要檢查的位置";
+"overview.unit.located_issues" = "處已定位問題";
+"overview.unit.locations" = "處";
+
+/* overview_view */
+"overview_view.directory_column" = "目錄（含子目錄）";
+"overview_view.files_column" = "文件數";
+"overview_view.lines_column" = "代碼行數";
+"overview_view.language_share_column" = "Objc%/Swift%";
+"overview_view.title" = "目錄縱覽";
+
+
+/* membership selection */
+"membership.selection.selected" = "所選產品";
+
+
+
+
+
+/* project */
+"project.applicability.selected" = "%1$@ · %2$@ · SDKROOT 聲明：";
+"project.applicability.unselected" = "產品尚未確定；%1$@ 配置";
+"project.check.checked_scope" = "所選目錄中可以讀取的文件；搜索覆蓋整個目錄，還未確認每個 target 實際使用哪些文件。";
+"project.check.official_basis" = "重點檢查需求中引用的 Apple 官方規則";
+"project.check.pending" = "暫時無法判斷：工具尚不支持這項完整檢查。";
+"project.check.requirements_source" = "iOS Code Check";
+"project.check.uncovered_scope" = "逐項跳過/失敗範圍見報告 context.gaps。";
+"project.gap.assets" = "資產目錄僅清點文件與目錄，不讀取資源內容";
+"project.gap.binary" = "二進制文件僅清點存在位置；未分析內部 API 或組件內容";
+"project.gap.enumeration" = "無法遍歷";
+"project.gap.metadata" = "僅清點可讀文本/元數據；二進制、簽名、打包關聯和構建結果未分析";
+"project.gap.project_parsing" = "工程對象解析失敗；不能推斷產品/配置";
+"project.gap.skipped" = "跳過緩存、工具目錄或資產目錄；不代表其中沒有合規問題";
+"project.gap.symlink" = "未跟隨符號鏈接";
+"project.gap.too_large" = "文件超過 16 MiB，未讀取";
+"project.gap.unreadable" = "文件屬性或內容讀取失敗";
+"project.limitation.candidates" = "搜索到的文字可能來自注釋、示例或其他產品，需要確認是否實際調用相關 API。";
+"project.limitation.dependencies" = "未驗證依賴下載完整性、二進制 SDK 調用、簽名和產物歸屬。";
+"project.limitation.languages" = "文件索引覆蓋受支持的 Swift、ObjC、C/C++ 源碼及配置，不保證全部語言。";
+"project.limitation.membership" = "只讀取了經典 Xcode 工程中直接列出的源碼和資源；尚未解析 xcconfig、全部條件設置或同步文件夾，也未據此確認實際編譯和打包內容。";
+"project.limitation.static_scan" = "本次文件掃描未讀取運行、審核說明或提交歷史，也未執行構建、測試或腳本；另行執行的編譯結果見構建診斷。";
+"project.missing_configuration" = "所選產品的有效構建配置";
+"project.missing_target" = "尚未確定掃描產品/target";
+"project.progress.files" = "已遍歷 %1$@ 項 · 索引 %2$@ 個文件 · 讀取 %3$@ 個文件";
+"project.progress.prepare" = "建立工程上下文";
+"project.selection.invalid_configuration" = "所選 target 不包含請求的配置；配置待驗證。";
+"project.selection.required" = "尚未確定產品：請選擇 target；沒有工程或解析失敗時保留待驗證。";
+"project.selection.selected" = "已確定 target；已清點顯式源碼/資源成員，配置條件及實際構建/打包仍待驗證。";
+
+/* report */
+"report.group.build_diagnostics" = "構建診斷";
+"report.group.lifecycle" = "Scene 存在與啓用（UIScene）";
+"report.group.review" = "Apple 審核";
+"report.group.submission" = "最低系統版本與提交要求";
+"report.severity.blocker" = "阻礙";
+"report.severity.information" = "信息";
+"report.status.clue_found" = "發現線索";
+"report.status.not_applicable" = "不適用";
+"report.status.not_found" = "未發現";
+"report.status.risk_found" = "發現風險";
+
+/* review */
+"review.title.public_api" = "棄用 API 檢查";
+
+/* scanner */
+"scanner.build_action" = "完成上方提示的設置後重新掃描，編譯會自動執行並合併報告。";
+"scanner.progress.build" = "構建診斷狀態";
+"scanner.progress.lifecycle" = "檢查 Scene 存在與配置啓用";
+"scanner.progress.report" = "報告匯總";
+"scanner.progress.review" = "檢查 Apple 審核相關代碼";
+"scanner.progress.submission" = "最低部署系統信息";
+"scanner.scope.unmeasured" = "未取得可用於本次掃描的完整構建結果；不以 0 代替未測量。";
+"scanner.statistics.unfinished" = "編譯統計未完成";
+"scanner.status.unfinished" = "未完成";
+
+/* submission */
+"submission.action" = "覈實所選產品的有效配置和交付產物，再分別比較當前及下一階段門檻。";
+"submission.evidence" = "%1$@ / %2$@：%3$@ = %4$@；不是實際構建元數據。";
+"submission.impact" = "可能影響上傳資格；工程聲明與實際交付構建事實須分開比較。";
+"submission.title.deployment" = "最低部署系統與提交門檻";
+"submission.upcoming_requirements" = "後續提交要求";
+
+/* workflow */
+"workflow.cancelled.no_report" = "已取消，未生成報告；可以重新選擇目錄或重試。";
+"workflow.cancelled.previous_report" = "已取消；上一份完成的報告和編譯結果均保留。";
+"workflow.complete.build_unfinished" = "報告已生成；編譯未完成，請查看報告上方提示。";
+"workflow.complete.no_product" = "掃描完成；未發現可解析的 Xcode 產品，請檢查工程文件或重新選擇工程。";
+"workflow.complete.success" = "掃描和編譯已完成，結果已合併。";
+"workflow.current_report" = "當前報告";
+"workflow.export_cancelled" = "導出未完成；原報告保留。";
+"workflow.export_failed" = "報告導出失敗";
+"workflow.export_interrupted" = "報告導出未完成";
+"workflow.export_interrupted_message" = "保存操作被中斷，請檢查文件後重試。";
+"workflow.exported" = "報告已保存至 %1$@。";
+"workflow.exporting" = "正在生成並保存報告…";
+"workflow.initial" = "選擇 Xcode 工程或工作區後，點擊「開始掃描」生成報告。";
+"workflow.selecting" = "正在讀取工程…";
+"workflow.selection_failed" = "無法讀取工程";
+"workflow.missing_build_input" = "未找到可解析的 Xcode target，編譯未測量；請檢查工程文件。";
+"workflow.previous_report_preserved" = "上一份報告已保留。";
+"workflow.progress.build_complete" = "編譯結果已採集";
+"workflow.progress.build_unfinished" = "編譯未完成，原因已保留";
+"workflow.progress.generate_json" = "生成 JSON 報告";
+"workflow.progress.merge" = "合併目錄、風險和編譯結果";
+"workflow.progress.prepare" = "讀取工程信息";
+"workflow.progress.save_json" = "保存 JSON 報告";
+"workflow.progress.static_complete" = "靜態掃描已完成";
+"workflow.retry" = "可以重試或重新選擇輸入。";
+"workflow.scan_failed" = "掃描失敗";
+"workflow.scanning" = "正在掃描和編譯 %1$@…";
+
+/* Startup environment */
+"environment.checking" = "正在檢查 Xcode 和掃描所需組件…";
+"environment.unavailable" = "掃描環境尚未準備好";
+"environment.recheck" = "已安裝好";
+"environment.missing_tool" = "缺少或無法使用編譯組件：%1$@。請在 Xcode 中完成組件安裝。";
+"environment.missing_sdk" = "缺少或無法讀取 %1$@ SDK。請在 Xcode 設置中安裝對應平台支持。";
+"environment.version_warning" = "構建環境版本提醒";
+"environment.xcode_version" = "Xcode %1$@";
+"environment.sdk_version" = "%1$@ SDK %2$@";
+"environment.old_xcode" = "Xcode 版本低於 App Store Connect 的上傳要求，請升級到 Xcode 26 或更新版本。";
+"environment.old_sdk" = "%1$@ SDK 低於 App Store Connect 的上傳要求，請升級到 %2$@ 或更新版本。";
+"environment.upcoming_sdk" = "%1$@ SDK 滿足當前版本要求；2027 年 4 月起需使用 27 或更新版本，具體生效日期以 Apple 公告為準。";
+"environment.april_sdk" = "已進入 %1$@ SDK 27 要求的公告生效月份（2027 年 4 月），請升級或核對 Apple 公告中的具體生效日期。";
+"environment.unknown_xcode_version" = "未能讀取 Xcode 版本，無法核對上傳要求，請更新後重新檢測。";
+"environment.unknown_sdk_version" = "未能讀取 %1$@ SDK 版本，無法核對上傳要求，請更新後重新檢測。";
+"environment.can_scan" = "仍可繼續掃描；代碼編譯失敗不影響本次環境版本判斷。";
+"environment.recheck_versions" = "重新檢測";
+
+/* xcode */
+"xcode.build_mode" = "獨立新建構建目錄；不簽名的 build";
+"xcode.elapsed" = "已運行 %1$@ 秒，首次編譯可能需要下載依賴。";
+"xcode.error.launch" = "無法啓動 Xcode 編譯工具：%1$@";
+"xcode.error.log_size" = "本次編譯記錄超過處理上限，檢查已停止，未將部分記錄當作完整結果。";
+"xcode.error.log_truncated" = "本次編譯記錄超過處理上限，未將部分記錄當作完整結果。";
+"xcode.error.platform" = "暫時無法自動確定此工程的編譯平台，請用 Xcode 檢查工程的平台設置。";
+"xcode.error.process_status" = "無法讀取編譯結束狀態，請重試。";
+"xcode.error.save_log" = "無法保存本次編譯記錄，請檢查可用磁盤空間和訪問權限。";
+"xcode.error.timeout" = "本次操作等待過久，已停止。請檢查網絡和 Xcode 是否準備好後重試。";
+"xcode.error.xcode_required" = "檢查編譯需要 Apple 的免費工具 Xcode。請先安裝 Xcode，打開一次並按提示完成安裝，然後回來重試。只安裝命令行工具還不夠。";
+"xcode.error.xcode_setup" = "Xcode 尚未準備好。請打開 Xcode，按提示同意許可並安裝所需組件，然後回來重試。\n%1$@";
+"xcode.issue.missing_success" = "進程已結束，但未確認完整的構建成功記錄";
+"xcode.issue.process_failed" = "編譯進程未成功結束；後續未執行任務的範圍未知";
+"xcode.limitation.cache" = "獨立構建目錄不復用本應用上次編譯產物；外部依賴、工程腳本及自定義緩存仍可能復用。";
+"xcode.limitation.execution" = "本次執行會運行工程構建腳本並可能下載依賴；未啓動 App、執行測試、簽名或歸檔。";
+"xcode.limitation.snapshot" = "未鎖定源碼快照，不將構建結果作為靜態掃描內容或後續源碼狀態的驗證。";
+"xcode.parsing.complete" = "本次編譯結果已整理";
+"xcode.parsing.partial" = "僅展示已採集結果；檢查範圍不完整";
+"xcode.progress.build" = "正在編譯";
+"xcode.progress.check_xcode" = "檢查 Xcode 是否可用";
+"xcode.progress.results" = "整理編譯結果";
+"xcode.progress.select_scheme" = "自動選擇構建方案";
+"xcode.scope" = "本次檢查：%1$@ · %2$@ · %3$@ · %4$@。只覆蓋實際執行的構建任務，不代表審核通過或可發佈。";
+"xcode.source_match" = "本應用對所選目錄發起構建；未鎖定源碼快照，檢查期間的文件改動及後續改動未驗證";
+
+/* Static checks across all targets */
+"static.all_targets.scope" = "全部 %1$@ 個構建目標（target） · %2$@ · 分別按各自的平台檢查";
+"static.all_targets.note" = "自動檢查工程或工作區內所有能讀取的構建目標。文件歸屬、條件設置，以及是否實際打包進 App 會分別確認。";
+"static.all_targets.no_targets" = "未找到可解析的 target；逐 target 靜態檢查未完成。";
+"static.test_targets.skipped" = "按產品類型、名稱或測試源碼粗略識別為測試用途，已跳過重點檢查：%1$@。共享給普通 target 的文件仍參與檢查。";
+"static.test_targets.only_tests" = "本次目標均識別為測試用途，已跳過本項重點檢查。";
+"static.all_targets.member_scope" = "本次掃描的 target";
+"static.all_targets.summary" = "%1$@ 個構建目標：發現問題 %2$@ 個，需人工確認 %3$@ 個，暫時無法判斷 %4$@ 個，不適用 %5$@ 個。";
+"static.all_targets.evidence_boundary" = "同一文件、同一位置只統計一次。各 target 只檢查工程中直接列出的文件和配置；無法確定歸屬、間接引用、二進制和實際打包內容仍需確認。";
+"static.target.checked_scope" = "構建目標 %1$@ 在工程中直接列出的文件和 Info.plist，共 %2$@ 個已找到的文件。";
+"static.target.membership_missing" = "未取得該 target 的顯式源碼/資源成員；聚合、腳本 target 或不支持的成員格式無法據此完成源碼檢查。";
+"static.target.configuration_missing" = "該 target 缺少本次請求的配置；靜態適用性與配置相關證據待驗證，未改用其他配置。";
+"static.target.platform_unresolved" = "未覈實該 target 的有效平台：SDK/平台聲明缺失、含變量、存在條件聲明或未展開 xcconfig；不據此判定平台要求不適用。";
+"static.target.no_submission" = "該 target 不作為 App 或擴展獨立交付；本項 App 上傳門檻不直接適用。作為其他產品組件的交付關係仍需核對。";
+"static.target.ios_deployment_only" = "該 target 聲明為其他平台；本項 iOS / iPadOS 最低部署目標要求不適用。";
+"xcode.all_targets.no_targets" = "未找到可解析的 Xcode target，無法執行編譯檢查。";
+"xcode.all_targets.incomplete" = "部分 target 編譯未完成，或錯誤與警告未能完整統計。";
+"xcode.all_targets.missing_configuration" = "該 target 沒有本次請求的配置，未使用其他配置代替。";
+"xcode.all_targets.settings_failed" = "無法覈實 target %1$@ 的工程、配置或有效構建設置：%2$@";
+"xcode.all_targets.progress" = "target %1$@/%2$@ · %3$@";
+"xcode.all_targets.scope" = "本次納入 %1$@ 個 target，使用 %2$@ 配置及各自解析出的平台；包含測試代碼編譯，不運行應用或測試，不代表覆蓋所有配置、平台或可發佈。";
+"xcode.all_targets.counting_policy" = "本次掃描按實際級別、階段、規範化源碼路徑、行列、診斷編號及消息跨 target/架構去重；保留每次出現和全部來源。無位置或歸屬不明確的診斷保守分列。不同級別、消息或位置分別計數；note、命令回顯及失敗任務摘要不計數。";
+"build_view.coverage.succeeded" = "編譯及診斷採集完成";
+"build_view.coverage.failed" = "構建或統計未完成";
+"build_view.coverage.unavailable" = "未測量";
+"build.total_errors.unmeasured" = "構建錯誤：未測量";
+"build.total_errors.count" = "%1$@ 處構建錯誤%2$@";
+"overview_view.first_build_error" = "原因：%1$@";
+"overview_view.build_summary" = "%1$@ · 錯誤 %2$@ · 警告 %3$@";
+"overview_view.build_failed" = "構建失敗";
+"overview_view.build_succeeded" = "構建成功";
+
+/* Review screening: bounded static signals, never an automatic review verdict. */
+"review.checked_scope" = "讀取了 %1$@ 個 Swift/ObjC/C/C++ 源文件，按已收錄棄用 API 名稱篩查，排除注釋與字符串。各 target 只檢查工程中直接列出的文件。";
+"review.limitations" = "有限靜態規則，不解析符號類型、數據流、可達性或條件編譯；字符串插值、宏、包裝調用、生成代碼和二進制可能漏檢。規則命中可來自正常用途或同名符號，不能證明違規。未命中不表示審核通過。";
+"review.signal.legacy_api" = "找到舊 API 相關名稱；棄用版本尚未覈實。名稱匹配不能認定使用了非公開 API 或違反審核規則。";
+"review.basis.01" = "App Review Guidelines 2.5.1 · 公開 API 與棄用技術";
+"review.rule.01.impact" = "記錄已收錄的棄用 API 名稱、版本依據和使用位置，供核對替換與維護影響。";
+"review.rule.01.missing" = "未進行完整類型、方法/屬性、目標 SDK availability 或運行時語義覈實。";
+"review.rule.01.action" = "結合具體調用位置和棄用版本依據，核對是否需要替換。";
+"review.no_records" = "本次未找到已收錄的棄用 API 記錄。";
+"review.named_signal" = "%1$@：%2$@";
+
+/* UIScene structural assessment. */
+"scene.state.pending" = "待覈實";
+"scene.state.present" = "已確認";
+"scene.state.missing" = "缺失";
+"scene.state.disabled" = "未啓用";
+"scene.concise.result" = "UIScene：%1$@";
+"scene.concise.target" = "%1$@ · %2$@";
+"scene.concise.enabled" = "已存在並啓用";
+"scene.concise.enabled_pending" = "存在，啓用待覈實";
+"scene.concise.reason" = "；未補齊將無法滿足 2027 年 4 月起的上架要求。";
+"scene.concise.catalyst_reason" = "；使用 SDK 27 時需補齊。";
+"scene.missing_reason" = "缺失原因：本次掃描未找到 Scene 或未發現對應配置啓用。2027 年 4 月起，iOS/iPadOS、tvOS、visionOS App 提交 App Store 需使用 SDK 27 或更高版本；使用該 SDK 的 UIKit App 未採用 Scene 生命週期將無法啓動，因此該缺失會阻礙新應用及更新上架。";
+"scene.missing_reason_catalyst" = "缺失原因：本次掃描未找到 Scene 或未發現對應配置啓用。Mac Catalyst App 使用 SDK 27 或更高版本時，未採用 Scene 生命週期將無法啓動，需在提交 App Store 前補齊。";
+"scene.submission_basis" = "Apple App Store 提交要求";
+"scene.lifecycle_basis" = "Apple UIKit Scene 生命週期遷移要求";
+"dependencies.title" = "第三方依賴檢查";
+"dependencies.summary" = "已解析依賴 %1$@ 個 · 本地缺失 %2$@ 個";
+"dependencies.empty" = "未解析到依賴申明";
+"dependencies.library" = "文件名";
+"dependencies.manager" = "管理工具";
+"dependencies.status" = "本地狀態";
+"dependencies.found" = "已發現";
+"dependencies.missing" = "缺失";
+"dependencies.unreadable" = "依賴聲明無法讀取或解析：%1$@";
+"dependencies.dynamic" = "存在無法靜態提取的動態依賴聲明：%1$@";
+"scene.state.not_applicable" = "不適用";
+"scene.source.unknown" = "尚未取得當前 target 對應的 Info.plist";
+"scene.source.generated" = "本次成功構建生成的 Info.plist（保留本地配置快照）";
+"scene.source.declared" = "當前 target 所選配置聲明的 Info.plist";
+"scene.action" = "確認 Scene 存在，並在當前 target 對應的 Info.plist 中啓用。";
+"scene.checked_scope" = "只檢查當前 target 的 Scene 是否存在，以及對應 Info.plist 是否啓用並關聯該 Scene。";
+"scene.limitations" = "只核對存在與配置關聯；不檢查窗口建立、動態配置回調、舊生命週期職責、SDK/系統遷移門檻或實際啓動。無法解析的成員或配置保留待覈實。";
+"scene.manifest_type" = "UIApplicationSceneManifest 無法作為字典讀取，啓用狀態待覈實。";
+"scene.roles_type" = "UISceneConfigurations 無法作為字典讀取，啓用狀態待覈實。";
+"scene.entries_type" = "主界面 scene 配置無法作為字典數組讀取，啓用狀態待覈實。";
+"scene.field_type" = "scene 關聯字段 %1$@ 無法作為字符串讀取，啓用狀態待覈實。";
+"scene.target_missing" = "需要當前 target 的配置及成員信息，不能借用其他 target 的 Scene 或配置文件。";
+"scene.platform_missing" = "產品類型或平台尚未確定，本項適用性待覈實。";
+"scene.not_app" = "該產品是擴展、庫、框架、測試或工具，本項不適用。";
+"scene.not_uikit_platform" = "該配置為原生 macOS 或 watchOS 產品，本項 UIKit Scene 配置檢查不適用。";
+"scene.plist_missing" = "尚未讀取到當前 target 對應配置的 Info.plist，啓用狀態待覈實。";
+"scene.presence_pending" = "Scene 類型或 target 成員歸屬無法確認，存在狀態待覈實。";
+"scene.enabled_pending" = "尚未確認配置文件是否啓用並關聯本 target 的 Scene。";
+"scene.type" = "Scene 聲明：%1$@。";
+"scene.storyboard" = "Scene 配置引用的 storyboard 存在於本 target 的 Resources。";
+"scene.summary" = "Scene 存在：%1$@ · 對應配置已啓用：%2$@";
+
+/* Actual-use conditions are user-attested, never inferred from code validity. */
+
+
+/* Reader-facing status names; original status keys retain JSON values. */
+"report.status_display.risk_found" = "發現問題";
+"report.status_display.clue_found" = "需要人工確認";
+"report.status_display.not_found" = "本次未查出問題";
+"report.status_display.needs_verification" = "暫時無法判斷";
+"report.status_display.not_applicable" = "此項不適用";
+"report.status_help.risk_found" = "已找到具體錯誤或不符合檢查條件的配置。請查看位置、影響和修復建議；是否影響提交或啓動見該項說明。";
+"report.status_help.clue_found" = "找到了相關代碼、配置或警告。還需確認實際用途和影響，不能直接算作已確認的問題。";
+"report.status_help.not_found" = "在這次已經完成的檢查範圍內沒有發現問題，未檢查到的部分見範圍說明。";
+"report.status_help.needs_verification" = "缺少需要的代碼、配置、構建或運行資料，或者工具尚不支持完整檢查，因此暫時不能下結論。";
+"report.status_help.not_applicable" = "根據當前已知的產品類型和平台，這項要求不適用。具體原因見詳情。";
+
+/* Concrete findings and automation limits. */
+"review.observation.legacy_api" = "發現 %1$@ 處舊接口相關名稱 %2$@；棄用版本尚未覈實。";
+"review.observation.deprecated_api" = "有 %1$@ 處調用了 %2$@，該 API 已經在 iOS %3$@ 棄用。";
+"review.observation.upcoming_api" = "有 %1$@ 處調用了 %2$@，該 API 即將在 iOS %3$@ 棄用。";
+"review.basis.deprecation" = "Apple SDK availability · %1$@ · iOS %2$@ 棄用";
+"review.deprecation_scope" = "棄用規則表收錄了 %1$@ 個 API 名稱，覆蓋已覈實版本的類、類型、C 函數及少量常量；尚未完整覆蓋實例方法、屬性和 Swift 重命名或嵌套名稱。";
+"review.observation.legacy_api_unnamed" = "發現疑似 %1$@ 處舊接口使用；具體名稱和位置見下方記錄。";
+"mechanisms.lookup.summary" = "動態接口查找共 %1$@ 處：已提取名稱 %2$@ 處，未能提取名稱 %3$@ 處。";
+"mechanisms.lookup.found_group" = "已提取名稱（%1$@ 處）";
+"mechanisms.lookup.not_found_group" = "未能提取名稱（%1$@ 處）";
+"mechanisms.lookup.found_detail" = "調用 %1$@ · %2$@：%3$@";
+"mechanisms.lookup.not_found_detail" = "調用 %1$@ · 未能提取名稱";
+"mechanisms.lookup.object_name" = "對象名稱";
+"mechanisms.lookup.method_name" = "方法名稱";
+"mechanisms.lookup.title" = "動態類名與 Selector 查找";
+"mechanisms.lookup.limitations" = "動態名稱提取限於字面字符串、同文件不可變常量、簡單拼接及無歧義的單表達式 Swift 函數；跨文件值、可變變量、條件編譯綁定、複雜分支/函數、宏展開、插值、遞歸及外部輸入不求值，保留未能提取名稱。名稱核對不認證實際接收類型、運行時目標、可達性或系統支持範圍；僅待覈實查找記錄保留一條原始調用行。";
+"submission.measurement.deployment" = "無法自動判斷最低系統版本是否滿足提交要求：有效配置和提交門檻的比對尚未實現；不能把尚未判斷的結果寫成 0 個問題。";
+
+// Submission version evidence and timeline
+"submission.scope" = "按 target 和請求配置讀取聲明、Xcode 求值後的設置及關聯產物版本，分別比較當前和下一階段的最低系統版本門檻。";
+"submission.boundary" = "這裡只檢查版本門檻，不代表通過審核、簽名、公證或完整上架驗收；離線規則核對至 2026-11-15，後續公告需更新規則。";
+"submission.settings.boundary" = "有效設置由同一 Xcode、工程、scheme／target 和請求配置的 showBuildSettings 求值，包含 xcconfig、條件、變量及繼承；實際構建版本以關聯產物為準。";
+"submission.declaration" = "工程聲明：%1$@ = %2$@";
+"submission.resolved" = "Xcode 有效設置：%1$@ = %2$@";
+"submission.invoked_xcode" = "本次調用工具：%1$@（與產物 DTXcode 分開記錄）";
+"submission.product_versions" = "實際產物：%1$@ · 平台 %2$@ · Xcode %3$@ · SDK %4$@ · 最低系統 %5$@";
+"submission.current" = "當前要求：%1$@";
+"submission.next" = "下一階段（2027 年 4 月，具體日期未公佈）：%1$@";
+"submission.product_missing" = "缺少可關聯的實際設備 App／擴展版本元數據；本機工具版本及 SDKROOT 不能替代產物版本。";
+"submission.capture_failed" = "本次產物版本快照採集失敗，保留有效配置並標記待驗證。";
+"submission.rule.minimum" = "已生效：iOS／iPadOS 最低部署目標 13 或更新";
+"submission.rule.future_minimum" = "下一階段：iOS／iPadOS 最低部署目標 15 或更新";
+"submission.requirement.minimum" = "iOS／iPadOS 最低系統版本 ≥ %1$@";
+"submission.invalid_date" = "檢查日期無效，無法判斷 %1$@。";
+"submission.platform_missing" = "平台缺失或多個變體衝突，暫時無法判斷 %1$@。";
+"submission.april_uncertain" = "%1$@；Apple 只公佈 2027 年 4 月，尚無具體日期。該月內提交須核對後續公告，暫不判定達標或逾期。";
+"submission.before_rules" = "掃描日期早於本版規則覆蓋的生效時間，暫時無法判斷 %1$@。";
+"submission.configuration_below" = "工程配置低於門檻（%1$@），不滿足 App Store Connect 的上傳要求。";
+"submission.unmeasured" = "缺少實際產物版本，暫時無法判斷是否滿足 %1$@。";
+"submission.below" = "已取得的實際產物版本低於門檻：%1$@。請升級對應版本後重新構建。";
+"submission.incomplete" = "產物元數據缺失、範圍不完整或僅有模擬器產物，暫時無法完整判斷 %1$@。";
+"submission.meets" = "所檢查的實際產物版本滿足 %1$@；該結論僅針對版本門檻。";
+"submission.view.overview" = "工程匯總 · %1$@";
+"submission.view.target" = "目標：%1$@（%2$@）· %3$@";
+
+// Dynamic API identity and requested single-line evidence
+"mechanisms.identity.public_group" = "已收錄的公開類名（%1$@ 處）";
+"mechanisms.identity.private_group" = "非公開接口風險（%1$@ 處）";
+"mechanisms.identity.pending_group" = "待覈實（%1$@ 處）";
+"mechanisms.identity.method_unknown" = "僅取得方法名，尚未確定接收對象所屬類型。";
+"mechanisms.identity.local_collision" = "源碼中存在同名聲明，尚未確定動態目標身份。";
+"mechanisms.identity.public_reason" = "名稱與已核對的 SDK 公開類聲明一致；不代表已驗證運行時目標或系統支持範圍。";
+"mechanisms.identity.private_reason" = "名稱命中 WebKit 明確標記為 Private 的類，存在非公開接口風險；尚未驗證實際運行時目標。";
+"mechanisms.identity.unknown_name" = "名稱未在已核對規則中確認；查不到不代表非公開接口。";
+"mechanisms.identity.no_name" = "未能確定動態目標名稱。";
+"mechanisms.identity.scope" = "名稱核對範圍：%1$@ 個 SDK 公開類名、%2$@ 個有 Private 頭文件依據的 WebKit 類名；未知名稱、方法接收類型和同名聲明保持待覈實。";
+"mechanisms.identity.summary" = "名稱核對：命中非公開類名 %1$@ 處，待覈實 %2$@ 處，已收錄公開類名 %3$@ 處。";
+"overview_view.read_failed" = "讀取失敗";
+
+/* Application language */
+"main.language" = "語言";
+
+"report.target_summary" = "%1$@：%2$@";
+
+"dependencies.reference_url" = "引用 URL";
+
+/* Page inventory */
+"pages.title" = "頁面清點";
+"pages.role.page" = "頁面實作";
+"pages.role.candidate" = "待判定候選";
+"pages.role.embedded" = "嵌入元件";
+"pages.role.container" = "容器";
+"pages.layout.code" = "純程式碼";
+"pages.layout.storyboard" = "Storyboard";
+"pages.layout.xib" = "XIB";
+"pages.summary" = "靜態頁面實作：%1$@";
+"pages.secondary_counts" = "待判定候選：%1$@　嵌入元件：%2$@　容器：%3$@";
+"pages.dependency_count" = "第三方頁面實作：%1$@";
+"pages.unresolved_count" = "未解析頁面入口：%1$@";
+"pages.issue.unreadable" = "讀取失敗：%1$@";
+"pages.issue.parse_failed" = "解析未完成：%1$@";
+"pages.issue.inventory_gap" = "清點存在缺口：%1$@";
+"pages.unavailable" = "頁面清點暫時無法完成：沒有可讀取的支援檔案。";
+"pages.not_collected" = "本報告未採集頁面清點。";
+"pages.details" = "頁面與元件";
+"pages.column.name" = "頁面／類型";
+"pages.column.implementation" = "實作方式";
+"pages.column.role" = "分類";
+"pages.column.location" = "檔案／位置";
+"pages.conditional" = "條件編譯，啟用狀態未確定";
+"pages.dependency" = "第三方依賴";
+
+// Delivery code fingerprint
+"fingerprint.title" = "交付程式碼指紋";
+"fingerprint.rule" = "%1$@ · 規則版本 %2$@";
+"fingerprint.file_count" = "指紋檔案／連結數：%1$@";
+"fingerprint.incomplete" = "指紋未完成，未產生可用於核對的指紋。";
+"fingerprint.issue" = "%1$@ — %2$@";
+"fingerprint.progress.capture" = "正在計算交付程式碼指紋";
+"fingerprint.issue.unreadable_file" = "檔案讀取失敗";
+"fingerprint.issue.unreadable_directory" = "目錄讀取失敗";
+"fingerprint.issue.unsupported_entry" = "不支援的檔案類型";
+"fingerprint.issue.file_changed" = "讀取期間檔案發生變化";
+"fingerprint.issue.external_symbolic_link" = "符號連結使用絕對路徑或指向工程外";
+"fingerprint.issue.missing_symbolic_link_target" = "符號連結目標不存在";
+"fingerprint.issue.excluded_symbolic_link_target" = "符號連結目標不在指紋範圍內";
+
+"fingerprint.issue.project_not_found" = "未找到 Xcode 工程";
+"fingerprint.issue.invalid_project" = "工程或工作區解析失敗";
+"fingerprint.issue.missing_reference" = "引用的輸入檔案缺失";
+"fingerprint.issue.unresolved_reference" = "引用的輸入路徑無法解析";
+"fingerprint.issue.unsupported_reference" = "引用機制暫不支援";
+"fingerprint.issue.outside_root" = "引用的輸入位於交付根目錄外";
+"fingerprint.issue.excluded_reference" = "引用的輸入屬於排除的中繼資料";

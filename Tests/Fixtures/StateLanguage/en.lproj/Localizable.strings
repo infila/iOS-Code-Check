@@ -1,0 +1,4 @@
+"build.status.succeeded" = "Succeeded";
+"build.status.compilation_failed" = "Compilation failed";
+"xcode.parsing.complete" = "Build results ready";
+"membership.selection.linked" = "Linked component";

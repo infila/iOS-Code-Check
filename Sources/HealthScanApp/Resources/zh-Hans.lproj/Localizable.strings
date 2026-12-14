@@ -1,0 +1,590 @@
+/* Simplified Chinese source language. Keep semantic keys stable; use positional placeholders for dynamic content. */
+
+/* Bounded ObjC migration evidence */
+"mechanisms.title" = "ObjC 动态机制检查";
+"mechanisms.category.method_exchange" = "方法交换";
+"mechanisms.category.runtime_mutation" = "运行时修改";
+"mechanisms.category.message_forwarding" = "消息转发";
+"mechanisms.summary" = "发现 %1$@ 处动态机制使用线索，涉及 %2$@ 个文件";
+"mechanisms.category_summary" = "%1$@：%2$@ 处，%3$@ 个文件";
+"mechanisms.empty" = "本次扫描未发现已收录动态机制的使用线索";
+"mechanisms.unavailable" = "未读取到可检查源码，暂时无法判断";
+"mechanisms.partial" = "本次扫描存在读取或清点缺口，已保留发现的使用线索。";
+"mechanisms.unreadable" = "有 %1$@ 个源码文件无法读取，完整位置保留在 JSON。";
+"mechanisms.conditional" = "此位置处于条件编译中，条件未求值，不代表本次构建已启用。";
+"mechanisms.limitations" = "仅按有限词法规则识别 8 个 runtime 函数的显式直接调用、5 个 ObjC 消息转发/动态解析方法实现及 3 种 Swift override 写法。同文件可识别的同名定义或绑定保守排除；不展开宏、不追踪别名/封装或调用链、不解析完整类型及跨文件符号、不求值条件编译、不验证运行效果。字符串插值内的表达式和未收录写法可能遗漏。未命中不表示没有动态机制或迁移风险。";
+
+/* build */
+"build.compiler_errors.count" = "%1$@ 处编译错误%2$@";
+"build.compiler_errors.unmeasured" = "编译错误：未测量";
+"build.counting_policy" = "一次记录只统计一次构建；相同位置、级别、阶段和消息的错误或警告合并计数，保留各 target、架构和原始出现次数。无法确定是否同一条记录时分别保留，并说明统计不完整。note、命令回显和失败任务摘要不计数。";
+"build.phase.build_system" = "构建系统";
+"build.phase.compilation" = "编译";
+"build.phase.dependencies" = "依赖解析";
+"build.phase.linking" = "链接";
+"build.phase.other" = "其他工具";
+"build.phase.resources" = "资源处理";
+"build.phase.scripts" = "构建脚本";
+"build.phase.signing" = "签名 / 打包";
+"build.phase.unknown" = "阶段未知";
+"build.result.pending" = "尚未取得编译结果";
+"build.scope.this_build" = "（本次构建）";
+"build.scope.unmeasured" = "未测量；本应用未执行所选工程构建";
+"build.statistics.error_limit" = "由于错误太多，未统计完全";
+"build.statistics.incomplete" = "记录或归属不完整，未统计完全";
+"build.statistics.stopped" = "构建提前停止，未统计完全";
+"build.statistics.unfinished" = "未完成编译统计";
+"build.statistics.not_completed" = "编译未完成";
+"build.status.compilation_failed" = "编译未通过";
+"build.status.failed" = "失败";
+"build.status.not_started" = "未执行";
+"build.status.succeeded" = "成功";
+
+/* build_check */
+"build_check.action" = "查看错误与警告的主要位置及具体说明；修改工程或完成 Xcode 设置后重新扫描，编译会自动执行。";
+"build_check.applicability" = "仅本次构建记录；target：%1$@；配置：%2$@";
+"build_check.basis" = "iOS Code Check · BUILD-03 / 本次构建记录";
+"build_check.counts" = "%1$@错误 %2$@，警告 %3$@（去重后）";
+"build_check.counts.unmeasured" = "未识别可统计的构建记录，数量未测量";
+"build_check.evidence" = "本地构建记录；SHA-256：%1$@；逐条证据行号见诊断明细。";
+"build_check.impact" = "记录中的构建诊断；错误可能阻碍该次构建，仅适用于该次构建实际执行范围。";
+"build_check.scope.collected" = "已采集";
+"build_check.scope.this_build" = "本次构建";
+"build_check.title" = "编译错误 / 警告与主要集中位置";
+"build_check.unmeasured.action" = "扫描会自动执行编译并合并报告；尚未安装 Xcode 时按提示安装后重新扫描。";
+"build_check.unmeasured.basis" = "iOS Code Check · BUILD-03";
+"build_check.unmeasured.checked_scope" = "尚未执行编译检查。";
+"build_check.unmeasured.impact" = "没有实际构建记录，不能推断为 0 错误或 0 警告。";
+"build_check.unmeasured.missing_inputs" = "Xcode 和一次编译检查";
+"build_check.unmeasured.summary" = "未测量：尚未取得本次扫描的编译结果。";
+"build_check.unmeasured.uncovered_scope" = "尚未采集实际构建结果。";
+
+/* build_log */
+"build_log.attribution.single_product" = "单产品的邻近非编译任务（文本上下文）";
+"build_log.attribution.source_path" = "源码路径与任务对应；歧义 target 保留未知";
+"build_log.attribution.target" = "诊断 target 与邻近任务对应（文本上下文）";
+"build_log.attribution.tool" = "诊断自身的工具标识";
+"build_log.attribution.unknown" = "归属未知";
+"build_log.bytes_read" = "已读取 %1$@ KiB";
+"build_log.error.empty" = "没有采集到编译输出，未替换原报告。";
+"build_log.error.multiple_builds" = "本次编译输出无法确认为单次完整记录，未替换原报告。";
+"build_log.error.test_output" = "编译输出混入测试运行记录，暂时无法可靠统计，未替换原报告。";
+"build_log.error.too_large" = "本次编译记录超过 64 MiB 处理上限，未替换原报告。";
+"build_log.error.unsupported_text" = "不是受支持的 UTF-8 / 带 BOM 的 UTF-16 文本日志；当前不支持 xcresult 或压缩日志。";
+"build_log.issue.ambiguous_identity" = "共享源码的产品归属存在歧义；这些记录不跨行合并，重复关系待复核，数量不保证为唯一问题数。";
+"build_log.issue.cancelled" = "构建已取消；未执行范围未知。";
+"build_log.issue.failed_without_errors" = "构建失败但未采集到明确错误诊断；失败原因可能不在受支持输出中。";
+"build_log.issue.missing_end" = "缺少构建结束标记；可能提前停止或只截取了部分输出。";
+"build_log.issue.missing_start" = "缺少完整的 xcodebuild 调用头；无法确认日志起始边界。";
+"build_log.issue.truncated" = "检测到截断/省略标记。";
+"build_log.issue.unknown_phase" = "部分诊断阶段未知；编译数量仅为已明确归类的下限。";
+"build_log.issue.unparsed" = "有 %1$@ 行疑似诊断未解析；见原始日志行号。";
+"build_log.issue.unrecognized" = "未识别受支持的构建记录；计数未测量。";
+"build_log.limitation.completeness" = "完整仅表示受支持格式的日志边界及诊断解析；0 不表示全工程重编译或没有潜在问题。";
+"build_log.limitation.failed" = "失败前已采集的问题予以保留；尚未执行的任务/源码范围未知，不能代表全部问题。";
+"build_log.limitation.formats" = "仅解析原始 xcodebuild / Swift / Clang 文本格式；不支持 xcresult、压缩日志或美化后的结构化输出。";
+"build_log.limitation.historical" = "来源为导入的历史记录；未核实其与当前目录、所选产品、配置或源码版本一致。";
+"build_log.limitation.interleaving" = "纯文本的并行任务可能交错；无明确归属的 target、模块、架构或阶段保留未知。";
+"build_log.limitation.read_only" = "未读取源码正文、执行日志命令或构建脚本；不导出原始日志及源码上下文行。";
+"build_log.line_progress" = "%1$@ / %2$@ 行";
+"build_log.parsing.complete" = "受支持格式解析完成（日志边界完整）";
+"build_log.parsing.partial" = "记录不完整 / 部分采集";
+"build_log.progress.attribute" = "关联构建任务";
+"build_log.progress.diagnostics" = "解析诊断明细";
+"build_log.progress.parse" = "解析构建日志";
+"build_log.progress.read" = "读取构建日志";
+"build_log.progress.summarize" = "汇总构建诊断";
+"build_log.scope" = "仅本次导入日志；%1$@。构建方式未知，0 不代表全部源码重新编译；与当前源码/所选产品关联待复验。";
+"build_log.scope.collected" = "仅已采集数量";
+"build_log.scope.complete" = "日志边界完整";
+"build_log.source_match" = "未核实文本记录与当前源码、产品及配置是否一致；待复验";
+"build_log.status.cancelled" = "取消";
+"build_log.status.unknown_end" = "记录不完整（结束状态未知）";
+
+/* common */
+"common.needs_verification" = "待验证";
+"common.unknown" = "未知";
+"common.unknown_module" = "未知模块";
+"common.unknown_target" = "未知 target";
+"common.unlocated_diagnostics" = "未定位到源码的错误与警告";
+"common.unmeasured" = "未测量";
+"common.warning" = "警告";
+
+/* lifecycle */
+"lifecycle.impact" = "确认 Scene 是否存在并被当前 target 对应的配置文件启用。";
+"lifecycle.title" = "Scene 存在与启用（UIScene）";
+
+/* main */
+"main.app_title" = "iOS Code Check";
+"main.start_scan" = "开始扫描";
+"main.build_notice" = "编译需要 Xcode，可能下载依赖并运行工程自带脚本。不会安装或运行被检查的 App。";
+"main.build_unfinished" = "编译未完成：%1$@";
+"main.cancel" = "取消任务";
+"main.cancelled" = "任务已取消，未替换报告。";
+"main.change_project" = "更换工程…";
+"main.open_project" = "选择";
+"main.project_formats" = ".xcodeproj 或 .xcworkspace";
+"main.check.evidence" = "%1$@%2$@ — %3$@";
+"main.configuration" = "配置";
+"main.configuration_label" = "%1$@配置";
+"main.configuration_invalid" = "所有 target 均未找到所选配置，请从配置列表选择；不会自动改用其他配置。";
+"main.configuration_missing" = "%1$@（未找到）";
+"main.dismiss" = "收起";
+"main.export_panel" = "导出当前报告，包含路径和诊断消息；待核实动态接口附一条原始调用行，不附整份日志或周边源码。";
+"main.export_report" = "导出当前报告";
+"main.folder_panel" = "选择 Xcode 工程或工作区。已有报告会直接显示；没有报告时可点击「开始扫描」。";
+"main.input" = "检查对象：%1$@";
+"main.install_xcode" = "安装 Xcode";
+"main.open_xcode" = "打开 Xcode";
+"main.preparing" = "准备中";
+"main.priority.title" = "重点检查结果";
+"main.products_missing" = "未发现可解析的 Xcode 产品，请检查工程文件或重新选择工程。";
+"main.rescan" = "重新扫描";
+"main.rescan_help" = "重新执行扫描和编译，合并后替换报告；失败或取消保留原报告。";
+"main.retry" = "重新执行上次操作";
+"main.retry_operation" = "重试上次操作";
+"main.select_folder" = "选择 Xcode 工程";
+"main.show_in_finder" = "在访达中显示报告";
+"main.stage_progress" = "阶段 %1$@/%2$@ · %3$@";
+"main.static_scan" = "静态扫描";
+"main.stopping" = "正在停止扫描和编译，请稍候…";
+
+/* membership */
+"membership.condition.build_action" = "构建阶段含非默认 buildActionMask，实际构建动作未求值";
+"membership.condition.configuration" = "所请求的 %1$@ 配置不存在，未改用其他配置";
+"membership.condition.deployment_only" = "构建阶段仅用于 deployment postprocessing，实际动作未验证";
+"membership.condition.file_filter" = "%1$@ 含 %2$@，未求值文件过滤条件";
+"membership.condition.folder_resource" = "文件夹/版本组资源的内部打包结构未展开";
+"membership.condition.library_container" = "静态库或非 bundle 库的交付容器/资源映射尚未验证";
+"membership.condition.platform_filter" = "Build File 含平台过滤；实际适用平台未求值";
+"membership.condition.xcconfig" = "含 xcconfig 引用，文件包含/排除设置尚未求值";
+"membership.conditional" = "条件待验证";
+"membership.explicit_member" = "工程显式成员声明";
+"membership.issue.absolute_path" = "absolute 引用没有绝对路径";
+"membership.issue.ambiguous_parents" = "同一文件引用位于多个父组，路径歧义，未选择任意一项";
+"membership.issue.build_dependency" = "构建依赖 %1$@ 为跨工程/代理或缺失引用；不据此推断交付组件。";
+"membership.issue.build_file_reference" = "阶段 %1$@ 的 %2$@ 无可解析 fileRef（可能为 package product）。";
+"membership.issue.build_phases" = "缺少 buildPhases 列表，不能确认资源清点完整。";
+"membership.issue.build_rules" = "含自定义构建规则；生成源码/资源的范围未验证。";
+"membership.issue.foreign_copy" = "Copy Files 中存在非本工程产品引用；复制位置与资源归属未验证。";
+"membership.issue.group_cycle" = "组引用存在循环";
+"membership.issue.main_group" = "%1$@：缺少 mainGroup，不能解析 group 相对路径。";
+"membership.issue.missing_file_path" = "文件引用缺少 path，未用显示名称猜测";
+"membership.issue.missing_object" = "引用对象不存在";
+"membership.issue.missing_phase" = "构建阶段 %1$@ 不存在。";
+"membership.issue.missing_reference" = "文件引用不存在";
+"membership.issue.outside_root" = "引用位于所选扫描目录外，未读取";
+"membership.issue.parent_group" = "缺少唯一父组路径";
+"membership.issue.phase_files" = "阶段 %1$@ 缺少文件列表。";
+"membership.issue.project_root" = "%1$@：非空 projectRoot 尚未求值。";
+"membership.issue.script" = "含构建脚本，可能生成/复制资源；未执行脚本或验证产物。";
+"membership.issue.source_tree" = "sourceTree=%1$@ 未解析（不读取 SDK 或构建产物目录）";
+"membership.issue.synchronized_group" = "文件系统同步组/例外集尚未展开";
+"membership.issue.target_sync_group" = "target 含文件系统同步组；目录成员及例外未展开。";
+"membership.issue.unresolved_path" = "路径含未展开变量或工程路径设置未解析";
+"membership.issue.unsupported_phase" = "未支持的构建阶段 %1$@。";
+"membership.issue.variant_group" = "资源变体组 %1$@ 没有可解析子项。";
+"membership.path.indexed" = "路径与已索引输入对应";
+"membership.path.no_unique_path" = "未找到唯一 group/file 路径";
+"membership.path.unindexed" = "仅解析到工程路径；文件可能未索引、缺失、跳过或尚待生成";
+"membership.path_unresolved" = "路径未解析";
+"membership.scope_note" = "仅 PBX 工程声明；未执行构建、求解完整配置或核对交付产物。";
+"membership.selection.condition" = "到所选产品的链接/复制条件或复制目的地尚未验证";
+"membership.selection.copied" = "所选产品声明复制的组件（目的地待验证）";
+"membership.selection.linked" = "所选产品声明链接的组件";
+"membership.selection.outside" = "未声明链接/复制到所选产品（仍列入工程清点）";
+"membership.selection.unselected" = "未选择产品";
+
+/* operation */
+"operation.error.invalid_directory" = "工程目录不存在或不是目录，请重新选择。";
+"operation.error.unreadable_directory" = "无法读取工程目录，请检查目录访问权限或重新选择。";
+"operation.error.invalid_workspace" = "无法解析所选工作区，请检查 contents.xcworkspacedata 或重新选择工程。";
+"project.gap.external_reference" = "工作区引用位于扫描目录之外，尚未读取或编译该工程。";
+"project.gap.workspace_reference" = "无法解析此工作区引用，相关工程覆盖待验证。";
+
+/* overview */
+"overview.build_scope" = "根据本次构建记录统计，相同错误或警告合并计数；未执行到的任务可能仍有问题";
+"overview.candidate_scope" = "这里只统计需要检查的位置，是否有问题需结合代码用途确认";
+"overview.category.compiler_errors" = "编译错误";
+"overview.category.compiler_warnings" = "编译警告";
+"overview.category.other_errors" = "其他构建错误";
+"overview.category.other_warnings" = "其他构建警告";
+"overview.category.unknown_errors" = "阶段未知的构建错误";
+"overview.category.unknown_warnings" = "阶段未知的构建警告";
+"overview.outside_inventory" = "工程外 / 未纳入目录表";
+"overview.policy" = "每行包含子目录，父子行不能相加；文件数包括已遍历的各类普通文件，排除缓存、Archive 和未跟随的符号链接，具体缺口保留在 JSON 报告中。代码量为已读 UTF-8 的 Swift/ObjC/C/C++ 物理行数，包含注释、空行及可读依赖源码；子目录汇总后跳过已确认代码行数为 0 的目录，页面和导出均不保留这些目录统计行；文件仍计入保留祖先的文件总数。有未读源码时保留目录，代码行数显示读取失败，导出保留已采集下限；未知数量不按 0 过滤。编译错误仅含编译阶段，警告包含所有构建阶段；目录表不展示工程外、未清点或已过滤的零行目录；这些诊断仍计入保留的祖先/根行及构建总数并完整导出，无位置诊断另列。";
+"overview.project_total" = "工程合计";
+"overview.unit.candidate_locations" = "处需要检查的位置";
+"overview.unit.located_issues" = "处已定位问题";
+"overview.unit.locations" = "处";
+
+/* overview_view */
+"overview_view.directory_column" = "目录（含子目录）";
+"overview_view.files_column" = "文件数";
+"overview_view.lines_column" = "代码行数";
+"overview_view.language_share_column" = "Objc%/Swift%";
+"overview_view.title" = "目录纵览";
+
+
+/* membership selection */
+"membership.selection.selected" = "所选产品";
+
+
+
+
+
+/* project */
+"project.applicability.selected" = "%1$@ · %2$@ · SDKROOT 声明：";
+"project.applicability.unselected" = "产品尚未确定；%1$@ 配置";
+"project.check.checked_scope" = "所选目录中可以读取的文件；搜索覆盖整个目录，还未确认每个 target 实际使用哪些文件。";
+"project.check.official_basis" = "重点检查需求中引用的 Apple 官方规则";
+"project.check.pending" = "暂时无法判断：工具尚不支持这项完整检查。";
+"project.check.requirements_source" = "iOS Code Check";
+"project.check.uncovered_scope" = "逐项跳过/失败范围见报告 context.gaps。";
+"project.gap.assets" = "资产目录仅清点文件与目录，不读取资源内容";
+"project.gap.binary" = "二进制文件仅清点存在位置；未分析内部 API 或组件内容";
+"project.gap.enumeration" = "无法遍历";
+"project.gap.metadata" = "仅清点可读文本/元数据；二进制、签名、打包关联和构建结果未分析";
+"project.gap.project_parsing" = "工程对象解析失败；不能推断产品/配置";
+"project.gap.skipped" = "跳过缓存、工具目录或资产目录；不代表其中没有合规问题";
+"project.gap.symlink" = "未跟随符号链接";
+"project.gap.too_large" = "文件超过 16 MiB，未读取";
+"project.gap.unreadable" = "文件属性或内容读取失败";
+"project.limitation.candidates" = "搜索到的文字可能来自注释、示例或其他产品，需要确认是否实际调用相关 API。";
+"project.limitation.dependencies" = "未验证依赖下载完整性、二进制 SDK 调用、签名和产物归属。";
+"project.limitation.languages" = "文件索引覆盖受支持的 Swift、ObjC、C/C++ 源码及配置，不保证全部语言。";
+"project.limitation.membership" = "只读取了经典 Xcode 工程中直接列出的源码和资源；尚未解析 xcconfig、全部条件设置或同步文件夹，也未据此确认实际编译和打包内容。";
+"project.limitation.static_scan" = "本次文件扫描未读取运行、审核说明或提交历史，也未执行构建、测试或脚本；另行执行的编译结果见构建诊断。";
+"project.missing_configuration" = "所选产品的有效构建配置";
+"project.missing_target" = "尚未确定扫描产品/target";
+"project.progress.files" = "已遍历 %1$@ 项 · 索引 %2$@ 个文件 · 读取 %3$@ 个文件";
+"project.progress.prepare" = "建立工程上下文";
+"project.selection.invalid_configuration" = "所选 target 不包含请求的配置；配置待验证。";
+"project.selection.required" = "尚未确定产品：请选择 target；没有工程或解析失败时保留待验证。";
+"project.selection.selected" = "已确定 target；已清点显式源码/资源成员，配置条件及实际构建/打包仍待验证。";
+
+/* report */
+"report.group.build_diagnostics" = "构建诊断";
+"report.group.lifecycle" = "Scene 存在与启用（UIScene）";
+"report.group.review" = "Apple 审核";
+"report.group.submission" = "最低系统版本与提交要求";
+"report.severity.blocker" = "阻碍";
+"report.severity.information" = "信息";
+"report.status.clue_found" = "发现线索";
+"report.status.not_applicable" = "不适用";
+"report.status.not_found" = "未发现";
+"report.status.risk_found" = "发现风险";
+
+/* review */
+"review.title.public_api" = "弃用 API 检查";
+
+/* scanner */
+"scanner.build_action" = "完成上方提示的设置后重新扫描，编译会自动执行并合并报告。";
+"scanner.progress.build" = "构建诊断状态";
+"scanner.progress.lifecycle" = "检查 Scene 存在与配置启用";
+"scanner.progress.report" = "报告汇总";
+"scanner.progress.review" = "检查 Apple 审核相关代码";
+"scanner.progress.submission" = "最低部署系统信息";
+"scanner.scope.unmeasured" = "未取得可用于本次扫描的完整构建结果；不以 0 代替未测量。";
+"scanner.statistics.unfinished" = "编译统计未完成";
+"scanner.status.unfinished" = "未完成";
+
+/* submission */
+"submission.action" = "核实所选产品的有效配置和交付产物，再分别比较当前及下一阶段门槛。";
+"submission.evidence" = "%1$@ / %2$@：%3$@ = %4$@；不是实际构建元数据。";
+"submission.impact" = "可能影响上传资格；工程声明与实际交付构建事实须分开比较。";
+"submission.title.deployment" = "最低部署系统与提交门槛";
+"submission.upcoming_requirements" = "后续提交要求";
+
+/* workflow */
+"workflow.cancelled.no_report" = "已取消，未生成报告；可以重新选择目录或重试。";
+"workflow.cancelled.previous_report" = "已取消；上一份完成的报告和编译结果均保留。";
+"workflow.complete.build_unfinished" = "报告已生成；编译未完成，请查看报告上方提示。";
+"workflow.complete.no_product" = "扫描完成；未发现可解析的 Xcode 产品，请检查工程文件或重新选择工程。";
+"workflow.complete.success" = "扫描和编译已完成，结果已合并。";
+"workflow.current_report" = "当前报告";
+"workflow.export_cancelled" = "导出未完成；原报告保留。";
+"workflow.export_failed" = "报告导出失败";
+"workflow.export_interrupted" = "报告导出未完成";
+"workflow.export_interrupted_message" = "保存操作被中断，请检查文件后重试。";
+"workflow.exported" = "报告已保存至 %1$@。";
+"workflow.exporting" = "正在生成并保存报告…";
+"workflow.initial" = "选择 Xcode 工程或工作区后，点击「开始扫描」生成报告。";
+"workflow.selecting" = "正在读取工程…";
+"workflow.selection_failed" = "无法读取工程";
+"workflow.missing_build_input" = "未找到可解析的 Xcode target，编译未测量；请检查工程文件。";
+"workflow.previous_report_preserved" = "上一份报告已保留。";
+"workflow.progress.build_complete" = "编译结果已采集";
+"workflow.progress.build_unfinished" = "编译未完成，原因已保留";
+"workflow.progress.generate_json" = "生成 JSON 报告";
+"workflow.progress.merge" = "合并目录、风险和编译结果";
+"workflow.progress.prepare" = "读取工程信息";
+"workflow.progress.save_json" = "保存 JSON 报告";
+"workflow.progress.static_complete" = "静态扫描已完成";
+"workflow.retry" = "可以重试或重新选择输入。";
+"workflow.scan_failed" = "扫描失败";
+"workflow.scanning" = "正在扫描和编译 %1$@…";
+
+/* Startup environment */
+"environment.checking" = "正在检查 Xcode 和扫描所需组件…";
+"environment.unavailable" = "扫描环境尚未准备好";
+"environment.recheck" = "已安装好";
+"environment.missing_tool" = "缺少或无法使用编译组件：%1$@。请在 Xcode 中完成组件安装。";
+"environment.missing_sdk" = "缺少或无法读取 %1$@ SDK。请在 Xcode 设置中安装对应平台支持。";
+"environment.version_warning" = "构建环境版本提醒";
+"environment.xcode_version" = "Xcode %1$@";
+"environment.sdk_version" = "%1$@ SDK %2$@";
+"environment.old_xcode" = "Xcode 版本低于 App Store Connect 的上传要求，请升级到 Xcode 26 或更新版本。";
+"environment.old_sdk" = "%1$@ SDK 低于 App Store Connect 的上传要求，请升级到 %2$@ 或更新版本。";
+"environment.upcoming_sdk" = "%1$@ SDK 满足当前版本要求；2027 年 4 月起需使用 27 或更新版本，具体生效日期以 Apple 公告为准。";
+"environment.april_sdk" = "已进入 %1$@ SDK 27 要求的公告生效月份（2027 年 4 月），请升级或核对 Apple 公告中的具体生效日期。";
+"environment.unknown_xcode_version" = "未能读取 Xcode 版本，无法核对上传要求，请更新后重新检测。";
+"environment.unknown_sdk_version" = "未能读取 %1$@ SDK 版本，无法核对上传要求，请更新后重新检测。";
+"environment.can_scan" = "仍可继续扫描；代码编译失败不影响本次环境版本判断。";
+"environment.recheck_versions" = "重新检测";
+
+/* xcode */
+"xcode.build_mode" = "独立新建构建目录；不签名的 build";
+"xcode.elapsed" = "已运行 %1$@ 秒，首次编译可能需要下载依赖。";
+"xcode.error.launch" = "无法启动 Xcode 编译工具：%1$@";
+"xcode.error.log_size" = "本次编译记录超过处理上限，检查已停止，未将部分记录当作完整结果。";
+"xcode.error.log_truncated" = "本次编译记录超过处理上限，未将部分记录当作完整结果。";
+"xcode.error.platform" = "暂时无法自动确定此工程的编译平台，请用 Xcode 检查工程的平台设置。";
+"xcode.error.process_status" = "无法读取编译结束状态，请重试。";
+"xcode.error.save_log" = "无法保存本次编译记录，请检查可用磁盘空间和访问权限。";
+"xcode.error.timeout" = "本次操作等待过久，已停止。请检查网络和 Xcode 是否准备好后重试。";
+"xcode.error.xcode_required" = "检查编译需要 Apple 的免费工具 Xcode。请先安装 Xcode，打开一次并按提示完成安装，然后回来重试。只安装命令行工具还不够。";
+"xcode.error.xcode_setup" = "Xcode 尚未准备好。请打开 Xcode，按提示同意许可并安装所需组件，然后回来重试。\n%1$@";
+"xcode.issue.missing_success" = "进程已结束，但未确认完整的构建成功记录";
+"xcode.issue.process_failed" = "编译进程未成功结束；后续未执行任务的范围未知";
+"xcode.limitation.cache" = "独立构建目录不复用本应用上次编译产物；外部依赖、工程脚本及自定义缓存仍可能复用。";
+"xcode.limitation.execution" = "本次执行会运行工程构建脚本并可能下载依赖；未启动 App、执行测试、签名或归档。";
+"xcode.limitation.snapshot" = "未锁定源码快照，不将构建结果作为静态扫描内容或后续源码状态的验证。";
+"xcode.parsing.complete" = "本次编译结果已整理";
+"xcode.parsing.partial" = "仅展示已采集结果；检查范围不完整";
+"xcode.progress.build" = "正在编译";
+"xcode.progress.check_xcode" = "检查 Xcode 是否可用";
+"xcode.progress.results" = "整理编译结果";
+"xcode.progress.select_scheme" = "自动选择构建方案";
+"xcode.scope" = "本次检查：%1$@ · %2$@ · %3$@ · %4$@。只覆盖实际执行的构建任务，不代表审核通过或可发布。";
+"xcode.source_match" = "本应用对所选目录发起构建；未锁定源码快照，检查期间的文件改动及后续改动未验证";
+
+/* Static checks across all targets */
+"static.all_targets.scope" = "全部 %1$@ 个构建目标（target） · %2$@ · 分别按各自的平台检查";
+"static.all_targets.note" = "自动检查工程或工作区内所有能读取的构建目标。文件归属、条件设置，以及是否实际打包进 App 会分别确认。";
+"static.all_targets.no_targets" = "未找到可解析的 target；逐 target 静态检查未完成。";
+"static.test_targets.skipped" = "按产品类型、名称或测试源码粗略识别为测试用途，已跳过重点检查：%1$@。共享给普通 target 的文件仍参与检查。";
+"static.test_targets.only_tests" = "本次目标均识别为测试用途，已跳过本项重点检查。";
+"static.all_targets.member_scope" = "本次扫描的 target";
+"static.all_targets.summary" = "%1$@ 个构建目标：发现问题 %2$@ 个，需人工确认 %3$@ 个，暂时无法判断 %4$@ 个，不适用 %5$@ 个。";
+"static.all_targets.evidence_boundary" = "同一文件、同一位置只统计一次。各 target 只检查工程中直接列出的文件和配置；无法确定归属、间接引用、二进制和实际打包内容仍需确认。";
+"static.target.checked_scope" = "构建目标 %1$@ 在工程中直接列出的文件和 Info.plist，共 %2$@ 个已找到的文件。";
+"static.target.membership_missing" = "未取得该 target 的显式源码/资源成员；聚合、脚本 target 或不支持的成员格式无法据此完成源码检查。";
+"static.target.configuration_missing" = "该 target 缺少本次请求的配置；静态适用性与配置相关证据待验证，未改用其他配置。";
+"static.target.platform_unresolved" = "未核实该 target 的有效平台：SDK/平台声明缺失、含变量、存在条件声明或未展开 xcconfig；不据此判定平台要求不适用。";
+"static.target.no_submission" = "该 target 不作为 App 或扩展独立交付；本项 App 上传门槛不直接适用。作为其他产品组件的交付关系仍需核对。";
+"static.target.ios_deployment_only" = "该 target 声明为其他平台；本项 iOS / iPadOS 最低部署目标要求不适用。";
+"xcode.all_targets.no_targets" = "未找到可解析的 Xcode target，无法执行编译检查。";
+"xcode.all_targets.incomplete" = "部分 target 编译未完成，或错误与警告未能完整统计。";
+"xcode.all_targets.missing_configuration" = "该 target 没有本次请求的配置，未使用其他配置代替。";
+"xcode.all_targets.settings_failed" = "无法核实 target %1$@ 的工程、配置或有效构建设置：%2$@";
+"xcode.all_targets.progress" = "target %1$@/%2$@ · %3$@";
+"xcode.all_targets.scope" = "本次纳入 %1$@ 个 target，使用 %2$@ 配置及各自解析出的平台；包含测试代码编译，不运行应用或测试，不代表覆盖所有配置、平台或可发布。";
+"xcode.all_targets.counting_policy" = "本次扫描按实际级别、阶段、规范化源码路径、行列、诊断编号及消息跨 target/架构去重；保留每次出现和全部来源。无位置或归属不明确的诊断保守分列。不同级别、消息或位置分别计数；note、命令回显及失败任务摘要不计数。";
+"build_view.coverage.succeeded" = "编译及诊断采集完成";
+"build_view.coverage.failed" = "构建或统计未完成";
+"build_view.coverage.unavailable" = "未测量";
+"build.total_errors.unmeasured" = "构建错误：未测量";
+"build.total_errors.count" = "%1$@ 处构建错误%2$@";
+"overview_view.first_build_error" = "原因：%1$@";
+"overview_view.build_summary" = "%1$@ · 错误 %2$@ · 警告 %3$@";
+"overview_view.build_failed" = "构建失败";
+"overview_view.build_succeeded" = "构建成功";
+
+/* Review screening: bounded static signals, never an automatic review verdict. */
+"review.checked_scope" = "读取了 %1$@ 个 Swift/ObjC/C/C++ 源文件，按已收录弃用 API 名称筛查，排除注释与字符串。各 target 只检查工程中直接列出的文件。";
+"review.limitations" = "有限静态规则，不解析符号类型、数据流、可达性或条件编译；字符串插值、宏、包装调用、生成代码和二进制可能漏检。规则命中可来自正常用途或同名符号，不能证明违规。未命中不表示审核通过。";
+"review.signal.legacy_api" = "找到旧 API 相关名称；弃用版本尚未核实。名称匹配不能认定使用了非公开 API 或违反审核规则。";
+"review.basis.01" = "App Review Guidelines 2.5.1 · 公开 API 与弃用技术";
+"review.rule.01.impact" = "记录已收录的弃用 API 名称、版本依据和使用位置，供核对替换与维护影响。";
+"review.rule.01.missing" = "未进行完整类型、方法/属性、目标 SDK availability 或运行时语义核实。";
+"review.rule.01.action" = "结合具体调用位置和弃用版本依据，核对是否需要替换。";
+"review.no_records" = "本次未找到已收录的弃用 API 记录。";
+"review.named_signal" = "%1$@：%2$@";
+
+/* UIScene structural assessment. */
+"scene.state.pending" = "待核实";
+"scene.state.present" = "已确认";
+"scene.state.missing" = "缺失";
+"scene.state.disabled" = "未启用";
+"scene.concise.result" = "UIScene：%1$@";
+"scene.concise.target" = "%1$@ · %2$@";
+"scene.concise.enabled" = "已存在并启用";
+"scene.concise.enabled_pending" = "存在，启用待核实";
+"scene.concise.reason" = "；未补齐将无法满足 2027 年 4 月起的上架要求。";
+"scene.concise.catalyst_reason" = "；使用 SDK 27 时需补齐。";
+"scene.missing_reason" = "缺失原因：本次扫描未找到 Scene 或未发现对应配置启用。2027 年 4 月起，iOS/iPadOS、tvOS、visionOS App 提交 App Store 需使用 SDK 27 或更高版本；使用该 SDK 的 UIKit App 未采用 Scene 生命周期将无法启动，因此该缺失会阻碍新应用及更新上架。";
+"scene.missing_reason_catalyst" = "缺失原因：本次扫描未找到 Scene 或未发现对应配置启用。Mac Catalyst App 使用 SDK 27 或更高版本时，未采用 Scene 生命周期将无法启动，需在提交 App Store 前补齐。";
+"scene.submission_basis" = "Apple App Store 提交要求";
+"scene.lifecycle_basis" = "Apple UIKit Scene 生命周期迁移要求";
+"dependencies.title" = "第三方依赖检查";
+"dependencies.summary" = "已解析依赖 %1$@ 个 · 本地缺失 %2$@ 个";
+"dependencies.empty" = "未解析到依赖申明";
+"dependencies.library" = "文件名";
+"dependencies.manager" = "管理工具";
+"dependencies.status" = "本地状态";
+"dependencies.found" = "已发现";
+"dependencies.missing" = "缺失";
+"dependencies.unreadable" = "依赖声明无法读取或解析：%1$@";
+"dependencies.dynamic" = "存在无法静态提取的动态依赖声明：%1$@";
+"scene.state.not_applicable" = "不适用";
+"scene.source.unknown" = "尚未取得当前 target 对应的 Info.plist";
+"scene.source.generated" = "本次成功构建生成的 Info.plist（保留本地配置快照）";
+"scene.source.declared" = "当前 target 所选配置声明的 Info.plist";
+"scene.action" = "确认 Scene 存在，并在当前 target 对应的 Info.plist 中启用。";
+"scene.checked_scope" = "只检查当前 target 的 Scene 是否存在，以及对应 Info.plist 是否启用并关联该 Scene。";
+"scene.limitations" = "只核对存在与配置关联；不检查窗口建立、动态配置回调、旧生命周期职责、SDK/系统迁移门槛或实际启动。无法解析的成员或配置保留待核实。";
+"scene.manifest_type" = "UIApplicationSceneManifest 无法作为字典读取，启用状态待核实。";
+"scene.roles_type" = "UISceneConfigurations 无法作为字典读取，启用状态待核实。";
+"scene.entries_type" = "主界面 scene 配置无法作为字典数组读取，启用状态待核实。";
+"scene.field_type" = "scene 关联字段 %1$@ 无法作为字符串读取，启用状态待核实。";
+"scene.target_missing" = "需要当前 target 的配置及成员信息，不能借用其他 target 的 Scene 或配置文件。";
+"scene.platform_missing" = "产品类型或平台尚未确定，本项适用性待核实。";
+"scene.not_app" = "该产品是扩展、库、框架、测试或工具，本项不适用。";
+"scene.not_uikit_platform" = "该配置为原生 macOS 或 watchOS 产品，本项 UIKit Scene 配置检查不适用。";
+"scene.plist_missing" = "尚未读取到当前 target 对应配置的 Info.plist，启用状态待核实。";
+"scene.presence_pending" = "Scene 类型或 target 成员归属无法确认，存在状态待核实。";
+"scene.enabled_pending" = "尚未确认配置文件是否启用并关联本 target 的 Scene。";
+"scene.type" = "Scene 声明：%1$@。";
+"scene.storyboard" = "Scene 配置引用的 storyboard 存在于本 target 的 Resources。";
+"scene.summary" = "Scene 存在：%1$@ · 对应配置已启用：%2$@";
+
+/* Actual-use conditions are user-attested, never inferred from code validity. */
+
+
+/* Reader-facing status names; original status keys retain JSON values. */
+"report.status_display.risk_found" = "发现问题";
+"report.status_display.clue_found" = "需要人工确认";
+"report.status_display.not_found" = "本次未查出问题";
+"report.status_display.needs_verification" = "暂时无法判断";
+"report.status_display.not_applicable" = "此项不适用";
+"report.status_help.risk_found" = "已找到具体错误或不符合检查条件的配置。请查看位置、影响和修复建议；是否影响提交或启动见该项说明。";
+"report.status_help.clue_found" = "找到了相关代码、配置或警告。还需确认实际用途和影响，不能直接算作已确认的问题。";
+"report.status_help.not_found" = "在这次已经完成的检查范围内没有发现问题，未检查到的部分见范围说明。";
+"report.status_help.needs_verification" = "缺少需要的代码、配置、构建或运行资料，或者工具尚不支持完整检查，因此暂时不能下结论。";
+"report.status_help.not_applicable" = "根据当前已知的产品类型和平台，这项要求不适用。具体原因见详情。";
+
+/* Concrete findings and automation limits. */
+"review.observation.legacy_api" = "发现 %1$@ 处旧接口相关名称 %2$@；弃用版本尚未核实。";
+"review.observation.deprecated_api" = "有 %1$@ 处调用了 %2$@，该 API 已经在 iOS %3$@ 弃用。";
+"review.observation.upcoming_api" = "有 %1$@ 处调用了 %2$@，该 API 即将在 iOS %3$@ 弃用。";
+"review.basis.deprecation" = "Apple SDK availability · %1$@ · iOS %2$@ 弃用";
+"review.deprecation_scope" = "弃用规则表收录了 %1$@ 个 API 名称，覆盖已核实版本的类、类型、C 函数及少量常量；尚未完整覆盖实例方法、属性和 Swift 重命名或嵌套名称。";
+"review.observation.legacy_api_unnamed" = "发现疑似 %1$@ 处旧接口使用；具体名称和位置见下方记录。";
+"mechanisms.lookup.summary" = "动态接口查找共 %1$@ 处：已提取名称 %2$@ 处，未能提取名称 %3$@ 处。";
+"mechanisms.lookup.found_group" = "已提取名称（%1$@ 处）";
+"mechanisms.lookup.not_found_group" = "未能提取名称（%1$@ 处）";
+"mechanisms.lookup.found_detail" = "调用 %1$@ · %2$@：%3$@";
+"mechanisms.lookup.not_found_detail" = "调用 %1$@ · 未能提取名称";
+"mechanisms.lookup.object_name" = "对象名称";
+"mechanisms.lookup.method_name" = "方法名称";
+"mechanisms.lookup.title" = "动态类名与 Selector 查找";
+"mechanisms.lookup.limitations" = "动态名称提取限于字面字符串、同文件不可变常量、简单拼接及无歧义的单表达式 Swift 函数；跨文件值、可变变量、条件编译绑定、复杂分支/函数、宏展开、插值、递归及外部输入不求值，保留未能提取名称。名称核对不认证实际接收类型、运行时目标、可达性或系统支持范围；仅待核实查找记录保留一条原始调用行。";
+"submission.measurement.deployment" = "无法自动判断最低系统版本是否满足提交要求：有效配置和提交门槛的比对尚未实现；不能把尚未判断的结果写成 0 个问题。";
+
+// Submission version evidence and timeline
+"submission.scope" = "按 target 和请求配置读取声明、Xcode 求值后的设置及关联产物版本，分别比较当前和下一阶段的最低系统版本门槛。";
+"submission.boundary" = "这里只检查版本门槛，不代表通过审核、签名、公证或完整上架验收；离线规则核对至 2026-11-15，后续公告需更新规则。";
+"submission.settings.boundary" = "有效设置由同一 Xcode、工程、scheme／target 和请求配置的 showBuildSettings 求值，包含 xcconfig、条件、变量及继承；实际构建版本以关联产物为准。";
+"submission.declaration" = "工程声明：%1$@ = %2$@";
+"submission.resolved" = "Xcode 有效设置：%1$@ = %2$@";
+"submission.invoked_xcode" = "本次调用工具：%1$@（与产物 DTXcode 分开记录）";
+"submission.product_versions" = "实际产物：%1$@ · 平台 %2$@ · Xcode %3$@ · SDK %4$@ · 最低系统 %5$@";
+"submission.current" = "当前要求：%1$@";
+"submission.next" = "下一阶段（2027 年 4 月，具体日期未公布）：%1$@";
+"submission.product_missing" = "缺少可关联的实际设备 App／扩展版本元数据；本机工具版本及 SDKROOT 不能替代产物版本。";
+"submission.capture_failed" = "本次产物版本快照采集失败，保留有效配置并标记待验证。";
+"submission.rule.minimum" = "已生效：iOS／iPadOS 最低部署目标 13 或更新";
+"submission.rule.future_minimum" = "下一阶段：iOS／iPadOS 最低部署目标 15 或更新";
+"submission.requirement.minimum" = "iOS／iPadOS 最低系统版本 ≥ %1$@";
+"submission.invalid_date" = "检查日期无效，无法判断 %1$@。";
+"submission.platform_missing" = "平台缺失或多个变体冲突，暂时无法判断 %1$@。";
+"submission.april_uncertain" = "%1$@；Apple 只公布 2027 年 4 月，尚无具体日期。该月内提交须核对后续公告，暂不判定达标或逾期。";
+"submission.before_rules" = "扫描日期早于本版规则覆盖的生效时间，暂时无法判断 %1$@。";
+"submission.configuration_below" = "工程配置低于门槛（%1$@），不满足 App Store Connect 的上传要求。";
+"submission.unmeasured" = "缺少实际产物版本，暂时无法判断是否满足 %1$@。";
+"submission.below" = "已取得的实际产物版本低于门槛：%1$@。请升级对应版本后重新构建。";
+"submission.incomplete" = "产物元数据缺失、范围不完整或仅有模拟器产物，暂时无法完整判断 %1$@。";
+"submission.meets" = "所检查的实际产物版本满足 %1$@；该结论仅针对版本门槛。";
+"submission.view.overview" = "工程汇总 · %1$@";
+"submission.view.target" = "目标：%1$@（%2$@）· %3$@";
+
+// Dynamic API identity and requested single-line evidence
+"mechanisms.identity.public_group" = "已收录的公开类名（%1$@ 处）";
+"mechanisms.identity.private_group" = "非公开接口风险（%1$@ 处）";
+"mechanisms.identity.pending_group" = "待核实（%1$@ 处）";
+"mechanisms.identity.method_unknown" = "仅取得方法名，尚未确定接收对象所属类型。";
+"mechanisms.identity.local_collision" = "源码中存在同名声明，尚未确定动态目标身份。";
+"mechanisms.identity.public_reason" = "名称与已核对的 SDK 公开类声明一致；不代表已验证运行时目标或系统支持范围。";
+"mechanisms.identity.private_reason" = "名称命中 WebKit 明确标记为 Private 的类，存在非公开接口风险；尚未验证实际运行时目标。";
+"mechanisms.identity.unknown_name" = "名称未在已核对规则中确认；查不到不代表非公开接口。";
+"mechanisms.identity.no_name" = "未能确定动态目标名称。";
+"mechanisms.identity.scope" = "名称核对范围：%1$@ 个 SDK 公开类名、%2$@ 个有 Private 头文件依据的 WebKit 类名；未知名称、方法接收类型和同名声明保持待核实。";
+"mechanisms.identity.summary" = "名称核对：命中非公开类名 %1$@ 处，待核实 %2$@ 处，已收录公开类名 %3$@ 处。";
+"overview_view.read_failed" = "读取失败";
+
+/* Application language */
+"main.language" = "语言";
+
+"report.target_summary" = "%1$@：%2$@";
+
+"dependencies.reference_url" = "引用 URL";
+
+/* Page inventory */
+"pages.title" = "页面清点";
+"pages.role.page" = "页面实现";
+"pages.role.candidate" = "待判定候选";
+"pages.role.embedded" = "嵌入组件";
+"pages.role.container" = "容器";
+"pages.layout.code" = "纯代码";
+"pages.layout.storyboard" = "Storyboard";
+"pages.layout.xib" = "XIB";
+"pages.summary" = "静态页面实现：%1$@";
+"pages.secondary_counts" = "待判定候选：%1$@　嵌入组件：%2$@　容器：%3$@";
+"pages.dependency_count" = "第三方页面实现：%1$@";
+"pages.unresolved_count" = "未解析页面入口：%1$@";
+"pages.issue.unreadable" = "读取失败：%1$@";
+"pages.issue.parse_failed" = "解析未完成：%1$@";
+"pages.issue.inventory_gap" = "清点存在缺口：%1$@";
+"pages.unavailable" = "页面清点暂时无法完成：没有可读取的受支持文件。";
+"pages.not_collected" = "本报告未采集页面清点。";
+"pages.details" = "页面与组件";
+"pages.column.name" = "页面／类型";
+"pages.column.implementation" = "实现方式";
+"pages.column.role" = "分类";
+"pages.column.location" = "文件／位置";
+"pages.conditional" = "条件编译，启用状态未确定";
+"pages.dependency" = "第三方依赖";
+
+// Delivery code fingerprint
+"fingerprint.title" = "交付代码指纹";
+"fingerprint.rule" = "%1$@ · 规则版本 %2$@";
+"fingerprint.file_count" = "指纹文件／链接数：%1$@";
+"fingerprint.incomplete" = "指纹未完成，未生成可用于核对的指纹。";
+"fingerprint.issue" = "%1$@ — %2$@";
+"fingerprint.progress.capture" = "正在计算交付代码指纹";
+"fingerprint.issue.unreadable_file" = "文件读取失败";
+"fingerprint.issue.unreadable_directory" = "目录读取失败";
+"fingerprint.issue.unsupported_entry" = "不支持的文件类型";
+"fingerprint.issue.file_changed" = "读取期间文件发生变化";
+"fingerprint.issue.external_symbolic_link" = "符号链接使用绝对路径或指向工程外";
+"fingerprint.issue.missing_symbolic_link_target" = "符号链接目标不存在";
+"fingerprint.issue.excluded_symbolic_link_target" = "符号链接目标不在指纹范围内";
+
+"fingerprint.issue.project_not_found" = "未找到 Xcode 工程";
+"fingerprint.issue.invalid_project" = "工程或工作区解析失败";
+"fingerprint.issue.missing_reference" = "引用的输入文件缺失";
+"fingerprint.issue.unresolved_reference" = "引用的输入路径无法解析";
+"fingerprint.issue.unsupported_reference" = "引用机制暂不支持";
+"fingerprint.issue.outside_root" = "引用的输入位于交付根目录外";
+"fingerprint.issue.excluded_reference" = "引用的输入属于排除的元数据";
