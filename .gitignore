@@ -33,3 +33,28 @@ Archive/
 *.log
 *.xcresult/
 *.xcarchive/
+
+# Exported scan reports can contain source excerpts and local paths.
+health-scan-report*.json
+
+# Local backups and archives
+*.bundle
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.rar
+*.bak
+*.backup
+
+# Local settings and signing credentials
+*.local.xcconfig
+Local.xcconfig
+Secrets.xcconfig
+Secrets.plist
+*.pfx
+*.keychain
+*.keychain-db
+*.local.json
+*.local.plist
